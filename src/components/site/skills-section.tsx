@@ -2,6 +2,9 @@
 
 import { motion } from "motion/react";
 import { SectionWrapper } from "./section-wrapper";
+import OrbitingSkills, {
+  type OrbitingSkillItem,
+} from "@/components/ui/orbiting-skills";
 
 type Skill = {
   id: number;
@@ -20,48 +23,33 @@ export function SkillsSection({
   subtitle?: string | null;
   skills: Skill[];
 }) {
-  const categories = Array.from(new Set(skills.map((s) => s.category)));
+  const items: OrbitingSkillItem[] = skills.map((s) => ({
+    label: s.name,
+    slug: s.icon,
+  }));
 
   return (
     <SectionWrapper id="skills" eyebrow="Stack" title={title} subtitle={subtitle}>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {categories.map((cat, ci) => (
-          <motion.div
-            key={cat}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: ci * 0.06 }}
-            className="rounded-2xl border border-border bg-card/50 p-6"
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
+        <OrbitingSkills items={items} />
+      </motion.div>
+
+      {/* Liste accessible / repli si JS ou logos indisponibles */}
+      <ul className="mt-8 flex flex-wrap justify-center gap-2">
+        {skills.map((s) => (
+          <li
+            key={s.id}
+            className="rounded-full border border-border bg-card/50 px-3 py-1 text-sm text-muted-foreground"
           >
-            <h3 className="mb-5 font-heading text-lg font-semibold">{cat}</h3>
-            <div className="space-y-4">
-              {skills
-                .filter((s) => s.category === cat)
-                .map((s) => (
-                  <div key={s.id}>
-                    <div className="mb-1.5 flex items-center justify-between text-sm">
-                      <span className="font-medium">
-                        {s.icon && <span className="mr-1.5">{s.icon}</span>}
-                        {s.name}
-                      </span>
-                      <span className="text-xs text-muted-foreground">{s.level}%</span>
-                    </div>
-                    <div className="h-2 overflow-hidden rounded-full bg-secondary">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${s.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, ease: "easeOut", delay: 0.1 }}
-                        className="h-full rounded-full bg-gradient-to-r from-primary to-chart-3"
-                      />
-                    </div>
-                  </div>
-                ))}
-            </div>
-          </motion.div>
+            {s.name}
+          </li>
         ))}
-      </div>
+      </ul>
     </SectionWrapper>
   );
 }

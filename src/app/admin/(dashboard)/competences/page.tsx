@@ -24,7 +24,13 @@ const fields: CrudField[] = [
     options: categories.map((c) => ({ value: c, label: c })),
   },
   { name: "level", label: "Niveau (0-100)", type: "number", min: 0, max: 100 },
-  { name: "icon", label: "Icône / Emoji", type: "text", placeholder: "⚡ (optionnel)" },
+  {
+    name: "icon",
+    label: "Logo (slug)",
+    type: "text",
+    placeholder: "react, docker, nextdotjs…",
+    help: "Slug du logo (simple-icons). Laissez vide : deviné d'après le nom.",
+  },
   { name: "order", label: "Position", type: "number", min: 0 },
   { name: "enabled", label: "Visible sur le site", type: "switch", full: true },
 ];

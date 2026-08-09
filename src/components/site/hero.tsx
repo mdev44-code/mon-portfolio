@@ -37,7 +37,7 @@ export function Hero({
   return (
     <section
       id="accueil"
-      className="relative flex min-h-[100svh] flex-col items-center justify-center px-4 pt-28 pb-16 text-center"
+      className="relative flex min-h-[100svh] flex-col items-center justify-center px-4 pt-28 pb-4 text-center"
     >
       <div className="mx-auto max-w-4xl">
         {announcement && (
@@ -154,7 +154,7 @@ export function Hero({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4 }}
-        className="mt-16"
+        className="mt-8"
         aria-hidden
       >
         <div className="flex h-9 w-5 items-start justify-center rounded-full border border-muted-foreground/40 p-1.5">

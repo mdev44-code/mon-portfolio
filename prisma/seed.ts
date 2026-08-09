@@ -60,14 +60,17 @@ async function main() {
 
   // ---- Compétences (CV) ----
   const skills = [
-    { name: "FastAPI", category: "Backend", level: 90 },
-    { name: "Laravel", category: "Backend", level: 80 },
-    { name: "Spring Boot", category: "Backend", level: 75 },
-    { name: "Flutter", category: "Mobile", level: 70 },
-    { name: "PostgreSQL", category: "Base de données", level: 85 },
-    { name: "Docker", category: "DevOps", level: 75 },
-    { name: "Git & GitHub", category: "Outils", level: 90 },
-    { name: "CI/CD", category: "DevOps", level: 70 },
+    { name: "FastAPI", category: "Backend", level: 90, icon: "fastapi" },
+    { name: "Laravel", category: "Backend", level: 80, icon: "laravel" },
+    { name: "Spring Boot", category: "Backend", level: 75, icon: "spring" },
+    { name: "Node.js", category: "Backend", level: 85, icon: "nodedotjs" },
+    { name: "Next.js", category: "Frontend", level: 80, icon: "nextdotjs" },
+    { name: "Angular", category: "Frontend", level: 70, icon: "angular" },
+    { name: "Flutter", category: "Mobile", level: 70, icon: "flutter" },
+    { name: "PostgreSQL", category: "Base de données", level: 85, icon: "postgresql" },
+    { name: "Docker", category: "DevOps", level: 75, icon: "docker" },
+    { name: "Git & GitHub", category: "Outils", level: 90, icon: "git" },
+    { name: "CI/CD", category: "DevOps", level: 70, icon: "githubactions" },
   ];
   if ((await prisma.skill.count()) === 0) {
     await prisma.skill.createMany({

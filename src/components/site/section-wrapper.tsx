@@ -21,7 +21,7 @@ export function SectionWrapper({
   return (
     <section
       id={id}
-      className={cn("relative mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-20 sm:py-28", className)}
+      className={cn("relative mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-12 sm:py-16", className)}
     >
       <motion.div
         initial={{ opacity: 0, y: 24 }}
