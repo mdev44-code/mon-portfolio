@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Mamadou Madina DIALLO
 
-## Getting Started
+Portfolio de développeur **full-stack** avec un dashboard d'administration : le contenu du site
+(profil, projets, compétences, expériences, formations, services, sections) est géré depuis une
+interface protégée par mot de passe, sans toucher au code.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **Tailwind CSS v4** + **shadcn/ui** (style Base UI `base-nova`)
+- **motion** (framer-motion) pour les animations
+- **Prisma** + **SQLite** (base de données du contenu)
+- **next-themes** — modes clair / sombre
+- Auth admin par cookie de session signé (`jose`)
+
+## Fonctionnalités
+
+### Site public
+- Fond animé (grille bleutée + rayons lumineux + halos), décliné en clair/sombre
+- Hero avec **titre à mots animés** (composant `TextRotate`)
+- Sections : À propos, Compétences, Expériences, Projets, Services, Formations & Certifications, Contact
+- Bouton de **téléchargement du CV**
+- Formulaire de contact (les messages sont stockés et consultables dans le dashboard)
+- 100 % responsive
+
+### Dashboard admin (`/admin`)
+- **Profil & Hero** : nom, titre, bio, réseaux, mots animés du hero, lien du CV…
+- **Sections** : activer / désactiver, **réordonner par glisser-déposer**, renommer.
+  Le Hero est fixe et toujours en premier.
+- **CRUD complet** : projets, compétences, expériences, formations/certifications, services
+- **Messages** reçus via le formulaire de contact (lu/non lu, suppression, réponse)
+
+Une section n'apparaît sur le site que si elle est **activée** *et* qu'elle contient du contenu.
+
+## Démarrage
 
 ```bash
+npm install
+npx prisma db push   # crée la base SQLite
+npm run db:seed      # remplit avec les données du CV
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Site : http://localhost:3000 · Dashboard : http://localhost:3000/admin
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Variables d'environnement (`.env`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+DATABASE_URL="file:./dev.db"
+ADMIN_PASSWORD="madina2026"   # ⚠️ à changer
+AUTH_SECRET="..."             # généré, à garder secret
+```
 
-## Learn More
+> Le mot de passe par défaut du dashboard est `madina2026`. **Changez-le** dans `.env`.
+> Générer un nouveau `AUTH_SECRET` :
+> ```bash
+> node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+> ```
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Script | Rôle |
+| --- | --- |
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production (génère Prisma + Next) |
+| `npm run db:push` | Applique le schéma à la base |
+| `npm run db:seed` | Insère les données de départ (CV) |
+| `npm run db:studio` | Ouvre Prisma Studio (éditeur de base) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Remplacer le CV
 
-## Deploy on Vercel
+Déposez votre PDF dans `public/cv/` puis, dans le dashboard **Profil**, renseignez
+son chemin dans « Lien du CV » (ex. `/cv/mon-cv.pdf`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Déploiement sur Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+SQLite ne persiste pas les écritures sur l'hébergement serverless de Vercel. Pour la
+production, utilisez une base **PostgreSQL** (Neon, Supabase…) :
+
+1. Dans `prisma/schema.prisma`, remplacez `provider = "sqlite"` par `provider = "postgresql"`.
+2. Définissez `DATABASE_URL` (chaîne Postgres), `ADMIN_PASSWORD` et `AUTH_SECRET` dans les
+   variables d'environnement Vercel.
+3. `npx prisma db push` puis `npm run db:seed` sur la base de production.
+
+## Structure
+
+```
+src/
+  app/
+    page.tsx                # site public (assemble les sections)
+    admin/
+      login/                # connexion
+      (dashboard)/          # dashboard protégé (profil, sections, projets…)
+  components/
+    site/                   # composants du site public (hero, sections, fond animé)
+    admin/                  # composants du dashboard (crud, sections-manager…)
+    ui/                     # shadcn/ui + text-rotate
+  lib/
+    db.ts                   # client Prisma
+    auth.ts                 # sessions
+    data.ts                 # lecture des données
+    actions/                # server actions (auth, contact, CRUD admin)
+prisma/
+  schema.prisma            # modèle de données
+  seed.ts                  # données de départ
+```

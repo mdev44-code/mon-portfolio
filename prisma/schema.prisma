@@ -1,0 +1,113 @@
+// Portfolio de Mamadou Madina DIALLO — schéma de données
+// Base SQLite en local. Pour Vercel : passer le provider à "postgresql"
+// et pointer DATABASE_URL vers Neon/Supabase (voir README).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Profil unique de l'admin (singleton, id = 1)
+model Profile {
+  id                 Int      @id @default(1)
+  fullName           String
+  title              String
+  location           String
+  email              String
+  phone              String?
+  bio                String   // texte "À propos"
+  shortBio           String   // sous-titre du hero
+  avatarUrl          String?
+  cvUrl              String?  // chemin vers le PDF du CV
+  announcement       String?  // badge en haut du hero
+  heroPrefix         String   // texte fixe avant les mots animés
+  heroSuffix         String   // texte fixe après les mots animés
+  rotatingWords      String   // JSON: string[] — mots animés du hero
+  socials            String   // JSON: { github?, linkedin?, twitter?, website? }
+  updatedAt          DateTime @updatedAt
+}
+
+// Sections gérables (le Hero est fixe et n'est pas listé ici)
+model Section {
+  id        Int     @id @default(autoincrement())
+  key       String  @unique // about | projects | skills | experience | certifications | services | contact
+  title     String
+  subtitle  String?
+  enabled   Boolean @default(true)
+  order     Int     @default(0)
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  content     String?  // description longue
+  imageUrl    String?
+  tags        String   @default("[]") // JSON: string[]
+  demoUrl     String?
+  repoUrl     String?
+  featured    Boolean  @default(false)
+  enabled     Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model Skill {
+  id       Int     @id @default(autoincrement())
+  name     String
+  category String  @default("Backend") // Backend | Frontend | Mobile | DevOps | Base de données | Outils
+  level    Int     @default(80)        // 0-100
+  icon     String? // nom d'icône ou emoji
+  enabled  Boolean @default(true)
+  order    Int     @default(0)
+}
+
+model Experience {
+  id          Int      @id @default(autoincrement())
+  role        String
+  company     String
+  location    String?
+  type        String?  // Remote | Freelance | CDI | Stage
+  startDate   String
+  endDate     String?
+  current     Boolean  @default(false)
+  bullets     String   @default("[]") // JSON: string[]
+  enabled     Boolean  @default(true)
+  order       Int      @default(0)
+}
+
+model Certification {
+  id          Int      @id @default(autoincrement())
+  kind        String   @default("formation") // formation | certification
+  title       String
+  institution String
+  date        String
+  description String?
+  url         String?
+  enabled     Boolean  @default(true)
+  order       Int      @default(0)
+}
+
+model Service {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  icon        String? // nom d'icône lucide
+  enabled     Boolean @default(true)
+  order       Int     @default(0)
+}
+
+// Messages reçus via le formulaire de contact
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String?
+  body      String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
