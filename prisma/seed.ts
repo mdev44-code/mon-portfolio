@@ -189,6 +189,7 @@ async function main() {
         "Architecture et modélisation d'une base relationnelle pour une plateforme de gestion financière (FinOps).",
       content:
         "Modélisation UML des entités métier et des flux de données, conception du schéma relationnel SQL et rédaction de la documentation technique et fonctionnelle.",
+      category: "professionnel",
       tags: JSON.stringify(["UML", "PostgreSQL", "Architecture", "Documentation"]),
       featured: true,
       order: 0,
@@ -199,6 +200,7 @@ async function main() {
         "Application mobile pour le secteur du BTP avec une API REST sécurisée en backend.",
       content:
         "Développement de l'architecture, de l'interface et de la logique métier de l'application mobile, avec création et intégration d'une API REST authentifiée.",
+      category: "professionnel",
       tags: JSON.stringify(["Flutter", "API REST", "Auth", "Mobile"]),
       featured: true,
       order: 1,

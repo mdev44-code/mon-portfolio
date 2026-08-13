@@ -31,12 +31,12 @@ export default async function AdminHome() {
     ]);
 
   const stats = [
-    { label: "Projets", value: projects, icon: FolderKanban, href: "/admin/projets" },
-    { label: "Compétences", value: skills, icon: Wrench, href: "/admin/competences" },
-    { label: "Expériences", value: experiences, icon: Briefcase, href: "/admin/experiences" },
-    { label: "Formations", value: certs, icon: GraduationCap, href: "/admin/formations" },
-    { label: "Services", value: services, icon: Sparkles, href: "/admin/services" },
-    { label: "Messages non lus", value: unread, icon: Mail, href: "/admin/messages", highlight: unread > 0 },
+    { label: "Projets", value: projects, icon: FolderKanban, href: "/md-confidential/projets" },
+    { label: "Compétences", value: skills, icon: Wrench, href: "/md-confidential/competences" },
+    { label: "Expériences", value: experiences, icon: Briefcase, href: "/md-confidential/experiences" },
+    { label: "Formations", value: certs, icon: GraduationCap, href: "/md-confidential/formations" },
+    { label: "Services", value: services, icon: Sparkles, href: "/md-confidential/services" },
+    { label: "Messages non lus", value: unread, icon: Mail, href: "/md-confidential/messages", highlight: unread > 0 },
   ];
 
   return (
@@ -81,9 +81,9 @@ export default async function AdminHome() {
         <div className="rounded-2xl border border-border bg-card p-6">
           <h2 className="font-heading text-lg font-semibold">Raccourcis</h2>
           <div className="mt-4 flex flex-col gap-2">
-            <QuickLink href="/admin/profil" icon={User} label="Modifier mon profil & le hero" />
-            <QuickLink href="/admin/sections" icon={Sparkles} label="Réorganiser les sections" />
-            <QuickLink href="/admin/projets" icon={FolderKanban} label="Ajouter un projet" />
+            <QuickLink href="/md-confidential/profil" icon={User} label="Modifier mon profil & le hero" />
+            <QuickLink href="/md-confidential/sections" icon={Sparkles} label="Réorganiser les sections" />
+            <QuickLink href="/md-confidential/projets" icon={FolderKanban} label="Ajouter un projet" />
           </div>
         </div>
 

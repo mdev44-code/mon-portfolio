@@ -37,7 +37,7 @@ export function Hero({
   return (
     <section
       id="accueil"
-      className="relative flex min-h-[100svh] flex-col items-center justify-center px-4 pt-28 pb-4 text-center"
+      className="relative flex min-h-[100svh] flex-col items-center justify-center px-4 pt-28 pb-20 text-center"
     >
       <div className="mx-auto max-w-4xl">
         {announcement && (
@@ -149,12 +149,12 @@ export function Hero({
         </motion.div>
       </div>
 
-      {/* Indicateur de défilement */}
+      {/* Indicateur de défilement — collé au bas du hero */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4 }}
-        className="mt-8"
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 sm:bottom-8"
         aria-hidden
       >
         <div className="flex h-9 w-5 items-start justify-center rounded-full border border-muted-foreground/40 p-1.5">

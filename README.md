@@ -23,7 +23,7 @@ interface protégée par mot de passe, sans toucher au code.
 - Formulaire de contact (les messages sont stockés et consultables dans le dashboard)
 - 100 % responsive
 
-### Dashboard admin (`/admin`)
+### Dashboard admin (`/md-confidential`)
 - **Profil & Hero** : nom, titre, bio, réseaux, mots animés du hero, lien du CV…
 - **Sections** : activer / désactiver, **réordonner par glisser-déposer**, renommer.
   Le Hero est fixe et toujours en premier.
@@ -41,21 +41,50 @@ npm run db:seed      # remplit avec les données du CV
 npm run dev
 ```
 
-Site : http://localhost:3000 · Dashboard : http://localhost:3000/admin
+Site : http://localhost:3000 · Dashboard : http://localhost:3000/md-confidential
+
+> ⚠️ La route d'administration est volontairement discrète et n'est **jamais
+> exposée** sur le site public. Gardez ce dépôt **privé**.
 
 ### Variables d'environnement (`.env`)
 
 ```env
 DATABASE_URL="file:./dev.db"
-ADMIN_PASSWORD="madina2026"   # ⚠️ à changer
-AUTH_SECRET="..."             # généré, à garder secret
+# Hash bcrypt du mot de passe (jamais en clair). $ échappés en \$.
+ADMIN_PASSWORD_HASH="\$2b\$12\$....."
+# Secret de session (min. 32 caractères, obligatoire en production).
+AUTH_SECRET="..."
 ```
 
-> Le mot de passe par défaut du dashboard est `madina2026`. **Changez-le** dans `.env`.
-> Générer un nouveau `AUTH_SECRET` :
+> Générer le hash du mot de passe :
+> ```bash
+> node -e "console.log(require('bcryptjs').hashSync('MON_MDP',12))"
+> ```
+> Générer un `AUTH_SECRET` :
 > ```bash
 > node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 > ```
+
+### Sécurité
+
+Couches en place (voir `src/lib/session.ts`, `src/lib/auth.ts`,
+`src/lib/rate-limit.ts`, `src/proxy.ts`, `next.config.ts`) :
+
+- **Secrets uniquement via `.env`** — aucun secret en dur ; mot de passe stocké
+  en **hash bcrypt** ; `AUTH_SECRET` requis (l'app refuse de démarrer en prod s'il
+  manque ou est trop court).
+- **Session JWT durcie** — HS256 (algorithme épinglé), expiration courte (8 h),
+  cookie `httpOnly` + `SameSite=Strict` + `Secure` + préfixe `__Host-` en prod.
+- **Anti-brute-force** — limitation par IP (5 essais / 15 min puis blocage) et
+  journalisation des tentatives.
+- **Proxy edge** (`proxy.ts`) — barrière d'authentification avant le rendu des
+  pages admin + `X-Robots-Tag: noindex` (défense en profondeur).
+- **En-têtes HTTP** — CSP, HSTS (prod), `X-Frame-Options: DENY`, `nosniff`,
+  `Referrer-Policy`, `Permissions-Policy`, suppression de `X-Powered-By`.
+- **Contrôle d'accès serveur** — chaque server action revalide la session
+  (`requireAuth`) ; les requêtes passent par Prisma (requêtes paramétrées).
+
+> Pensez aussi à `npm audit` régulièrement et à garder les dépendances à jour.
 
 ## Scripts
 
@@ -78,7 +107,7 @@ SQLite ne persiste pas les écritures sur l'hébergement serverless de Vercel. P
 production, utilisez une base **PostgreSQL** (Neon, Supabase…) :
 
 1. Dans `prisma/schema.prisma`, remplacez `provider = "sqlite"` par `provider = "postgresql"`.
-2. Définissez `DATABASE_URL` (chaîne Postgres), `ADMIN_PASSWORD` et `AUTH_SECRET` dans les
+2. Définissez `DATABASE_URL` (chaîne Postgres), `ADMIN_PASSWORD_HASH` et `AUTH_SECRET` dans les
    variables d'environnement Vercel.
 3. `npx prisma db push` puis `npm run db:seed` sur la base de production.
 

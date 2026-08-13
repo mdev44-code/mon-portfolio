@@ -6,12 +6,12 @@ import { prisma } from "@/lib/db";
 import { isAuthenticated } from "@/lib/auth";
 
 async function requireAuth() {
-  if (!(await isAuthenticated())) redirect("/admin/login");
+  if (!(await isAuthenticated())) redirect("/md-confidential/login");
 }
 
 function refresh() {
   revalidatePath("/");
-  revalidatePath("/admin", "layout");
+  revalidatePath("/md-confidential", "layout");
 }
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
@@ -100,6 +100,7 @@ export async function saveProject(fd: FormData) {
     description: str(fd, "description"),
     content: optStr(fd, "content"),
     imageUrl: optStr(fd, "imageUrl"),
+    category: str(fd, "category") || "personnel",
     tags: toJsonList(str(fd, "tags")),
     demoUrl: optStr(fd, "demoUrl"),
     repoUrl: optStr(fd, "repoUrl"),
@@ -219,11 +220,11 @@ export async function deleteService(id: number) {
 export async function markMessageRead(id: number, read: boolean) {
   await requireAuth();
   await prisma.message.update({ where: { id }, data: { read } });
-  revalidatePath("/admin", "layout");
+  revalidatePath("/md-confidential", "layout");
 }
 
 export async function deleteMessage(id: number) {
   await requireAuth();
   await prisma.message.delete({ where: { id } });
-  revalidatePath("/admin", "layout");
+  revalidatePath("/md-confidential", "layout");
 }

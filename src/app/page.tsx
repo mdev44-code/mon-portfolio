@@ -127,10 +127,6 @@ export default async function Home() {
             key={key}
             title={section.title}
             subtitle={section.subtitle}
-            email={profile.email}
-            phone={profile.phone}
-            location={profile.location}
-            socials={profile.socialsObj}
           />
         );
       default:
@@ -161,11 +157,7 @@ export default async function Home() {
         {visibleSections.map((s) => renderSection(s.key))}
       </main>
 
-      <Footer
-        fullName={profile.fullName}
-        email={profile.email}
-        socials={profile.socialsObj}
-      />
+      <Footer />
     </>
   );
 }

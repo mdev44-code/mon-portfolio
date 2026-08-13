@@ -24,15 +24,15 @@ import { ThemeToggle } from "@/components/site/theme-toggle";
 import { logout } from "@/lib/actions/auth";
 
 const nav = [
-  { href: "/admin", label: "Vue d'ensemble", icon: LayoutDashboard },
-  { href: "/admin/profil", label: "Profil", icon: User },
-  { href: "/admin/sections", label: "Sections", icon: LayoutList },
-  { href: "/admin/projets", label: "Projets", icon: FolderKanban },
-  { href: "/admin/competences", label: "Compétences", icon: Wrench },
-  { href: "/admin/experiences", label: "Expériences", icon: Briefcase },
-  { href: "/admin/formations", label: "Formations", icon: GraduationCap },
-  { href: "/admin/services", label: "Services", icon: Sparkles },
-  { href: "/admin/messages", label: "Messages", icon: Mail },
+  { href: "/md-confidential", label: "Vue d'ensemble", icon: LayoutDashboard },
+  { href: "/md-confidential/profil", label: "Profil", icon: User },
+  { href: "/md-confidential/sections", label: "Sections", icon: LayoutList },
+  { href: "/md-confidential/projets", label: "Projets", icon: FolderKanban },
+  { href: "/md-confidential/competences", label: "Compétences", icon: Wrench },
+  { href: "/md-confidential/experiences", label: "Expériences", icon: Briefcase },
+  { href: "/md-confidential/formations", label: "Formations", icon: GraduationCap },
+  { href: "/md-confidential/services", label: "Services", icon: Sparkles },
+  { href: "/md-confidential/messages", label: "Messages", icon: Mail },
 ];
 
 export function AdminSidebar({ unread }: { unread: number }) {
@@ -54,8 +54,8 @@ export function AdminSidebar({ unread }: { unread: number }) {
       <nav className="mt-6 flex-1 space-y-1">
         {nav.map((item) => {
           const active =
-            item.href === "/admin"
-              ? pathname === "/admin"
+            item.href === "/md-confidential"
+              ? pathname === "/md-confidential"
               : pathname.startsWith(item.href);
           return (
             <Link
@@ -73,7 +73,7 @@ export function AdminSidebar({ unread }: { unread: number }) {
                 <item.icon className="size-4" />
                 {item.label}
               </span>
-              {item.href === "/admin/messages" && unread > 0 && (
+              {item.href === "/md-confidential/messages" && unread > 0 && (
                 <span
                   className={cn(
                     "grid min-w-5 place-items-center rounded-full px-1.5 text-xs font-semibold",

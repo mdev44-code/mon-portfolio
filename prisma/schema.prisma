@@ -47,6 +47,7 @@ model Project {
   description String
   content     String?  // description longue
   imageUrl    String?
+  category    String   @default("personnel") // personnel | professionnel | scolaire
   tags        String   @default("[]") // JSON: string[]
   demoUrl     String?
   repoUrl     String?

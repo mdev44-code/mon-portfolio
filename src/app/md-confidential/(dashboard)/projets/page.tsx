@@ -5,16 +5,22 @@ import { saveProject, deleteProject } from "@/lib/actions/admin";
 
 export const dynamic = "force-dynamic";
 
+const categories = [
+  { value: "personnel", label: "Personnel" },
+  { value: "professionnel", label: "Professionnel" },
+  { value: "academique", label: "Académique" },
+];
+
 const fields: CrudField[] = [
   { name: "title", label: "Titre", type: "text", required: true, full: true, placeholder: "Nom du projet" },
   { name: "description", label: "Description courte", type: "textarea", required: true, rows: 2 },
   { name: "content", label: "Description détaillée", type: "textarea", rows: 4 },
+  { name: "category", label: "Catégorie", type: "select", options: categories },
   { name: "imageUrl", label: "Image (URL)", type: "url", placeholder: "https://…", help: "Optionnel — laissez vide pour un visuel par défaut." },
   { name: "tags", label: "Technologies", type: "text", placeholder: "FastAPI, PostgreSQL, Docker", help: "Séparées par des virgules." },
-  { name: "demoUrl", label: "Lien démo", type: "url", placeholder: "https://…" },
-  { name: "repoUrl", label: "Lien code (GitHub)", type: "url", placeholder: "https://github.com/…" },
+  { name: "demoUrl", label: "Lien de l'app (prod)", type: "url", placeholder: "https://…", help: "Bouton « Voir ». Laissez vide si l'app n'est pas publiée." },
+  { name: "repoUrl", label: "Lien code (GitHub)", type: "url", placeholder: "https://github.com/…", help: "Bouton « GitHub ». Laissez vide pour le masquer." },
   { name: "order", label: "Position", type: "number", min: 0 },
-  { name: "featured", label: "Coup de cœur (mis en avant)", type: "switch", full: true },
   { name: "enabled", label: "Visible sur le site", type: "switch", full: true },
 ];
 
@@ -28,18 +34,18 @@ export default async function ProjetsPage() {
       description: p.description,
       content: p.content ?? "",
       imageUrl: p.imageUrl ?? "",
+      category: p.category ?? "personnel",
       tags: p.tagsList.join(", "),
       demoUrl: p.demoUrl ?? "",
       repoUrl: p.repoUrl ?? "",
       order: p.order,
-      featured: p.featured,
       enabled: p.enabled,
     },
     display: {
       title: p.title,
       subtitle: p.description,
       badges: p.tagsList,
-      meta: p.featured ? "★ Coup de cœur" : undefined,
+      meta: categories.find((c) => c.value === p.category)?.label,
       disabled: !p.enabled,
     },
   }));
